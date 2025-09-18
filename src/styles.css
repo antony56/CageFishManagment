@@ -1,0 +1,86 @@
+/* Global minimal responsive layout and nav styling */
+
+html, body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, Arial, sans-serif;
+}
+
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  background: #0d47a1;
+  border-bottom: 2px solid #1565c0;
+}
+.top-nav a {
+  color: #e3f2fd;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+.top-nav a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.top-nav a.active { background: #1976d2; color: #fff; }
+
+@media (max-width: 600px) {
+  .top-nav { gap: 8px; padding: 8px; }
+}
+
+/* Borders for Angular Material tables */
+table.mat-mdc-table {
+  border: 1px solid #3f93ca;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.mat-mdc-table .mdc-data-table__header-row,
+.mat-mdc-table .mdc-data-table__row {
+  border-bottom: 1px solid #e0e0e0;
+}
+.mat-mdc-table .mdc-data-table__header-cell,
+.mat-mdc-table .mdc-data-table__cell {
+  border-right: 1px solid #e0e0e0;
+}
+.mat-mdc-table .mdc-data-table__header-cell:last-child,
+.mat-mdc-table .mdc-data-table__cell:last-child {
+  border-right: none;
+}
+
+/* App-root nav hover enlarge (for current nav markup in app.html) */
+.main nav a {
+  display: inline-block;
+  transition: transform 0.15s ease, color 0.15s ease;
+  transform-origin: center bottom;
+}
+.main nav a:hover {
+  transform: scale(1.08);
+}
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+/* footer removed */
+
+/* Add fish logo at the left of the existing navbar without changing HTML */
+.main nav {
+  position: relative;
+  padding-left: 48px !important; /* make space for the logo */
+}
+.main nav::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  background: url('/fish.svg') no-repeat center center / contain;
+  opacity: 0.95;
+}

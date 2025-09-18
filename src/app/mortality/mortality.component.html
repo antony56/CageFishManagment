@@ -1,0 +1,31 @@
+<div style="padding:16px; max-width:900px; margin:0 auto;">
+  <h2 style="text-align:center;">Mortality</h2>
+
+  <form [formGroup]="dateForm" style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+    <mat-form-field appearance="fill" style="min-width:220px;">
+      <mat-label>Date</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="date" />
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+  </form>
+
+  <table mat-table [dataSource]="candidates" class="mat-elevation-z8" style="width:100%;">
+    <ng-container matColumnDef="cage">
+      <th mat-header-cell *matHeaderCellDef>Cage</th>
+      <td mat-cell *matCellDef="let cage">{{ cage.name }}</td>
+    </ng-container>
+    <ng-container matColumnDef="count">
+      <th mat-header-cell *matHeaderCellDef>Mortality #</th>
+      <td mat-cell *matCellDef="let cage">
+        <input matInput type="number" min="0" step="1" placeholder="0"
+               [value]="mortalityByCageId.get(cage.id) ?? ''"
+               (change)="onCountChange(cage.id, $any($event.target).value)"
+               style="width:120px;" />
+      </td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>
+
+

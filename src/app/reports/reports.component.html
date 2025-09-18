@@ -1,0 +1,29 @@
+<div class="reports-container">
+  <h2 class="reports-title">Total Mortalities</h2>
+
+  <div style="display:flex; align-items:center; justify-content:center; gap:12px; margin: 12px 0;">
+    <button mat-raised-button color="primary" (click)="setMode('byCage')" [disabled]="mode() === 'byCage'">
+      By Cage
+    </button>
+    <button mat-stroked-button color="primary" (click)="setMode('byMonth')" [disabled]="mode() === 'byMonth'">
+      By Month
+    </button>
+  </div>
+
+  <table mat-table [dataSource]="rows()" class="mat-elevation-z1 reports-table">
+    <ng-container matColumnDef="label">
+      <th mat-header-cell *matHeaderCellDef> {{ mode() === 'byCage' ? 'Cage' : 'Month' }} </th>
+      <td mat-cell *matCellDef="let row"> {{ row.label }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="total">
+      <th mat-header-cell *matHeaderCellDef> Total Mortalities </th>
+      <td mat-cell *matCellDef="let row"> {{ row.total }} </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>
+
+
